@@ -9,11 +9,11 @@ Obtaining API token information
 ### Step 1 - Add the Ometria-android library as a gradle dependency:
 
 We publish builds of our library to the Maven central repository as an .aar file. This file contains all of the classes, resources, and configurations that you'll need to use the library. To install the library inside Android Studio, you can simply declare it as dependency in your app level `build.gradle` file.
-
+```xml
     dependencies {
     implementation 'com.android.ometria:ometria-android:1.+'
     }
-
+```
 ### Step 2 - Perform Gradle Sync:
 
 Be sure to perform a **Gradle Sync** to build your project and incorporate the dependency additions noted above.
@@ -26,16 +26,14 @@ This should download the aar dependency at which point you'll have access to the
 --------------------------
 
 Once you've set up your build system or IDE to use the Ometria library, you can initialize it in your code. We recommend initializing the SDK in your `Application` subclass. You will have to provide the application context, your Ometria API token and the notifications icon.
-
 ```kotlin
     Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
-
+```
 By default, Ometria logs any errors encountered during runtime. You can enable advanced logging if you want more information on what is happening in the background. In order to enable logging, you will be required to add the following line after initializing the library:
-
 ```kotlin
     Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
     .loggingEnabled(true)
-
+```
 4\. Event Tracking Guide
 ------------------------
 
@@ -65,7 +63,6 @@ By default Ometria SDK automatically tracks a series of events from your applica
 ### Manually Tracked Events
 
 Tracking events manually is straightforward with Ometria. Once the Sdk is initialized, you can track an event by calling its dedicated method like in the following example:
-
 ```kotlin
     val myItem = OmetriaBasketItem(
     productId = "product-1",
@@ -76,7 +73,7 @@ Tracking events manually is straightforward with Ometria. Once the Sdk is initia
     val myItems = listOf(myItem)
     val basket = OmetriaBasket(totalPrice = 12.0f, currency = "USD", items = myItems)
     Ometria.instance().trackBasketUpdatedEvent(basket = basket)
-
+```
 You can choose to track any event from the following list, each requiring their own parameters
 
 *   **Screen Viewed** - This is already present as an automatically tracked event. However, if a screen is not presented as an Activity, or you want to provide additional info related to the content that is being presented, you can manually track _Screen Viewed_ event.
@@ -134,24 +131,24 @@ You can choose to track any event from the following list, each requiring their 
 ### Flush Tracked Events
 
 In order to reduce power and bandwidth consumption, the Ometria library doesn’t send the events one by one (unless you request it to do so). Instead it composes batches of events that are sent perioadically to the backend, during application runtime. You can request the library to send all remaining events to the backend whenever you want, by calling:
-
+```kotlin
     Ometria.instance().flush()
-
+```
 The library will automatically call this method every time the application brought to foreground or sent to background.
 
 ### Clear Tracked Events
 
 You can completely clear all the events that have been tracked and not yet flushed. In order to do so you simply have to call the following method:
-
+```kotlin
     Ometria.instance().clear()
-
+```
 5\. Push Notifications Guide
 ----------------------------
 
 ### Option 1 - Reference `OmetriaFirebaseMessagingService` in AndroidManifest file
 
 You can use this implementation in a scenario where the only push notifications received by your app are the Ometria ones. Then, all you have to do is to reference the `OmetriaFirebaseMessagingService` inside your `AndroidManifest` file:
-
+```xml
     <service
     android:name="com.android.ometriasdk.notification.OmetriaFirebaseMessagingService"
     android:exported="false">
@@ -159,7 +156,7 @@ You can use this implementation in a scenario where the only push notifications 
     <action android:name="com.google.firebase.MESSAGING\_EVENT" />
     </intent-filter>
     </service>
-
+```
 Ometria SDK will handle intercepting and displaying push notifications out of the box.
 
 ### Option 2
@@ -170,11 +167,11 @@ This guide assumes that you've already setup your Firebase project in your Andro
 If you didn't, please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio.
 
 In order to enable push notifications support, Ometria requires `firebase-messaging`. We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
-
+```xml
     implementation 'com.google.firebase:firebase-messaging:20.2.4' 
-
+```
 Next step is creating your own `Service` class that extents the `OmetriaFirebaseMessagingService`. You will have to override the next base class methods and call `super`:
-
+```kotlin
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
     super.onMessageReceived(remoteMessage)
     }
@@ -182,9 +179,9 @@ Next step is creating your own `Service` class that extents the `OmetriaFirebase
     override fun onNewToken(token: String) {
     super.onNewToken(token)
     }
-
+```
 Now reference your `Service` inside the `AndroidManifest` file:
-
+```xml
     <service
     android:name=".YourFirebaseMessagingService"
     android:exported="false">
@@ -192,11 +189,11 @@ Now reference your `Service` inside the `AndroidManifest` file:
     <action android:name="com.google.firebase.MESSAGING\_EVENT" />
     </intent-filter>
     </service>
-
+```
 Ometria SDK will handle intercepting and displaying Ometria specific push notifications and you can manage the rest of them.
 
 **In case your own** `Service` **needs to extend another** `FirebaseMessagingService` **subclass and you cannot extend** `OmetriaFirebaseMessagingService`, you will have to provide Ometria SDK with the `remoteMessage` and `token` so it can handle Ometria specific push notifications. Do this by calling `onMessageReceived(remoteMessage)` and `onNewToken(token)` from your overridden base class methods:
-
+```kotlin
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
     super.onMessageReceived(remoteMessage)
     
@@ -208,7 +205,7 @@ Ometria SDK will handle intercepting and displaying Ometria specific push notifi
     
     Ometria.instance().onNewToken(token)
     }
-
+```
 
 
 
