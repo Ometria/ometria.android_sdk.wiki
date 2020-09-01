@@ -75,10 +75,6 @@ Tracking events manually is straightforward with Ometria. Once the Sdk is initia
     Ometria.instance().trackBasketUpdatedEvent(basket = basket)
 ```
 You can choose to track any event from the following list, each requiring their own parameters
-
-*   **Screen Viewed** - This is already present as an automatically tracked event. However, if a screen is not presented as an Activity, or you want to provide additional info related to the content that is being presented, you can manually track _Screen Viewed_ event.
-    
-    *   `trackScreenViewedEvent(screenName: String, additionalInfo: Map<String, Any> = mapOf())`
         
 *   **Profile Identified** - An app user has just identified itself as belonging to an Ometria profile. E.g. by supplying an e-mail address or logging in. Make sure to send as many of these tokens as you have available: it will often work with only e-mail, but having a customerId makes profile matching more robust.
     
@@ -123,9 +119,13 @@ You can choose to track any event from the following list, each requiring their 
     *   `trackCustomEvent(customEventType: String, additionalInfo: Map<String, Any>)`
         
 *   **View Home Page** -
-    
 
 *   **View List of Products** -
+
+*   **Screen Viewed** - Tracking a user's independent screen views helps us track engagement of a user with the app, as well as where they are in a journey. An analogous event on a website would be to track independent page views. The common ecommerce screens all have their own top-level event: basket viewed, list of products viewed, etc. However, your app may have a specific type of page that is useful for marketers to track engagement of. Imagine a type of promotion, where viewing the screen indicates interest in the promotion, which marketing might later want to follow up on. To track these custom screens, use the _Screen Viewed_ event:
+    *   `trackScreenViewedEvent(screenName: String?, additionalInfo: Map<String, Any> = mapOf())`
+
+    E.g.: `trackScreenViewedEvent('promotion', mapOf('promotion-id' to 'summer-2020'))`
     
 
 ### Flush Tracked Events
@@ -206,8 +206,3 @@ Ometria SDK will handle intercepting and displaying Ometria specific push notifi
         Ometria.instance().onNewToken(token)
     }
 ```
-
-
-
-
-
