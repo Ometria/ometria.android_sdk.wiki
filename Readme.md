@@ -78,7 +78,7 @@ You can choose to track any event from the following list, each requiring their 
 
 *   **Screen Viewed** - This is already present as an automatically tracked event. However, if a screen is not presented as an Activity, or you want to provide additional info related to the content that is being presented, you can manually track _Screen Viewed_ event.
     
-    *   `trackScreenViewedEvent(screenName: String?, additionalInfo: Map<String, Any> = mapOf())`
+    *   `trackScreenViewedEvent(screenName: String, additionalInfo: Map<String, Any> = mapOf())`
         
 *   **Profile Identified** - An app user has just identified itself as belonging to an Ometria profile. E.g. by supplying an e-mail address or logging in. Make sure to send as many of these tokens as you have available: it will often work with only e-mail, but having a customerId makes profile matching more robust.
     
