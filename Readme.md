@@ -123,7 +123,7 @@ You can choose to track any event from the following list, each requiring their 
 *   **View List of Products** -
 
 *   **Screen Viewed** - Tracking a user's independent screen views helps us track engagement of a user with the app, as well as where they are in a journey. An analogous event on a website would be to track independent page views. The common ecommerce screens all have their own top-level event: basket viewed, list of products viewed, etc. However, your app may have a specific type of page that is useful for marketers to track engagement of. Imagine a type of promotion, where viewing the screen indicates interest in the promotion, which marketing might later want to follow up on. To track these custom screens, use the _Screen Viewed_ event:
-    *   `trackScreenViewedEvent(screenName: String?, additionalInfo: Map<String, Any> = mapOf())`
+    *   `trackScreenViewedEvent(screenName: String, additionalInfo: Map<String, Any> = mapOf())`
 
     E.g.: `trackScreenViewedEvent('promotion', mapOf('promotion-id' to 'summer-2020'))`
     
