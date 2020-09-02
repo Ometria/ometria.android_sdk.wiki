@@ -261,10 +261,11 @@ You can use this implementation in a scenario where the only push notifications 
     android:name="com.android.ometriasdk.notification.OmetriaFirebaseMessagingService"
     android:exported="false">
     <intent-filter>
-            <action android:name="com.google.firebase.MESSAGING\_EVENT" />
+        <action android:name="com.google.firebase.MESSAGING\_EVENT" />
     </intent-filter>
 </service>
 ```
+
 Ometria SDK will handle intercepting and displaying push notifications out of the box.
 
 ### Option 2
