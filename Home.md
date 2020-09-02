@@ -58,11 +58,11 @@ To better understand your users, it is necessary to be aware of their behaviour 
 
 Many of these methods have analogous events in a server-to-server API called the "Ometria Data API", and through a separate JavaScript API. _If your business already integrates with Ometria in any way, it is very important that the values sent here correspond to those in other integrations!_
 
-For example, the customer identified event takes a customer ID: that ID must be the same here as it is in the data API. Not e.g. a firebase ID here, and a surrogate key there. The events are merged on Ometria's side into one big cross-channel view of your customer behaviour, which will otherwise get very messy.
+For example, the customer identified event takes a customer ID: that ID must be the same here as it is in the data API. Not e.g. a firebase ID here, and a Postgres autoincrement ID there. The events are merged on Ometria's side into one big cross-channel view of your customer behaviour, which will otherwise get very messy.
 
 ### Manually Tracked Events
 
-This section is the meat and potatoes of the Ometria SDK integration. The quality of the integration of these events will translate to direct gains for the marketing department. The rich and more accurate the events, the better the marketing team can leverage them into efficient and rewarding customer outreach.
+This section is the meat and potatoes of the Ometria SDK integration. The quality of the integration of these events will translate to direct gains for the marketing department. The richer and more accurate the events, the better the marketing team can leverage them into efficient and rewarding customer outreach.
 
 Once the SDK is initialized, you can track an event by calling its dedicated method:
 
