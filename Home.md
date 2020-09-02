@@ -56,6 +56,10 @@ By default, Ometria logs any errors encountered during runtime. You can enable a
 
 To better understand your users, it is necessary to be aware of their behaviour on your platforms (in this case, the app). Some of that behaviour is automatically detectable, other events need the help of the app developer to track.
 
+Many of these methods have analogous events in a server-to-server API called the "Ometria Data API", and through a separate JavaScript API. _If your business already integrates with Ometria in any way, it is very important that the values sent here correspond to those in other integrations!_
+
+For example, the customer identified event takes a customer ID: that ID must be the same here as it is in the data API. Not e.g. a firebase ID here, and a surrogate key there. The events are merged on Ometria's side into one big cross-channel view of your customer behaviour, which will otherwise get very messy.
+
 ### Manually Tracked Events
 
 This section is the meat and potatoes of the Ometria SDK integration. The quality of the integration of these events will translate to direct gains for the marketing department. The rich and more accurate the events, the better the marketing team can leverage them into efficient and rewarding customer outreach.
@@ -77,12 +81,19 @@ Once the SDK is initialized, you can track an event by calling its dedicated met
 
 #### Profile Identified
 
-An app user has just identified itself as belonging to an Ometria profile. E.g. by supplying an e-mail address or logging in.
+An app user has just identified itself as belonging to an Ometria profile. This basically means: a user has logged in.
 
-Make sure to send as many of these tokens as you have available: it will often work with only e-mail, but having a customerId makes profile matching more robust. If you only have one or the other, send it as soon as you have it. This is probably the most important event of all.
+    trackProfileIdentifiedByCustomerIdEvent(customerId: String)
+
+Their customer ID being their user ID in your database.
+
+Sometimes a user only supplies their e-mail address, without fully logging in or having an account. In that case, Ometria can do profile matching based on e-mail:
 
     trackProfileIdentifiedByEmailEvent(email: String)
-    trackProfileIdentifiedByCustomerIdEvent(customerId: String)
+
+But having a customerId makes profile matching more robust. It is not mutually exclusive with sending a customer ID: send either event as soon as you have the information, for optimal integration.
+
+These two events are absolutely pivotal to the functioning of the SDK, so take care to send them as early as possible.
 
 #### Profile Deidentified
 
