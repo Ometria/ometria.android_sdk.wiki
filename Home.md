@@ -26,10 +26,11 @@ Obtaining API token information
 ### Step 1 - Add the Ometria-android library as a gradle dependency:
 
 We publish builds of our library to the Maven central repository as an .aar file. This file contains all of the classes, resources, and configurations that you'll need to use the library. To install the library inside Android Studio, you can simply declare it as dependency in your app level `build.gradle` file.
-```xml
-    dependencies {
-        implementation 'com.android.ometria:ometria-android:1.+'
-    }
+
+```gradle
+dependencies {
+    implementation 'com.android.ometria:ometria-android:1.+'
+}
 ```
 ### Step 2 - Perform Gradle Sync:
 
@@ -39,17 +40,17 @@ Be sure to perform a **Gradle Sync** to build your project and incorporate the d
 
 This should download the aar dependency at which point you'll have access to the Ometria library API calls. If it cannot find the dependency, you should make sure you've specified `mavenCentral()` as a repository in your `build.gradle`.
 
-4\. Initialize the Library
+4\. Initialise the Library
 --------------------------
 
-Once you've set up your build system or IDE to use the Ometria library, you can initialize it in your code. We recommend initializing the SDK in your `Application` subclass. You will have to provide the application context, your Ometria API token and the notifications icon.
+Once you've set up your build system or IDE to use the Ometria library, you can initialise it in your code. We recommend initialising the SDK in your `Application` subclass. You will have to provide the application context, your Ometria API token and the notifications icon.
 ```kotlin
-    Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
+Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
 ```
-By default, Ometria logs any errors encountered during runtime. You can enable advanced logging if you want more information on what is happening in the background. In order to enable logging, you will be required to add the following line after initializing the library:
+By default, Ometria logs any errors encountered during runtime. You can enable advanced logging if you want more information on what is happening in the background. In order to enable logging, you will be required to add the following line after initialising the library:
 ```kotlin
-    Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
-                .loggingEnabled(true)
+Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
+            .loggingEnabled(true)
 ```
 5\. Event Tracking Guide
 ------------------------
@@ -64,34 +65,38 @@ For example, the customer identified event takes a customer ID: that ID must be 
 
 This section is the meat and potatoes of the Ometria SDK integration. The quality of the integration of these events will translate to direct gains for the marketing department. The richer and more accurate the events, the better the marketing team can leverage them into efficient and rewarding customer outreach.
 
-Once the SDK is initialized, you can track an event by calling its dedicated method:
+Once the SDK is initialised, you can track an event by calling its dedicated method:
 
 ```kotlin
-    val myItem = OmetriaBasketItem(
-               productId = "product-1",
-               sku = "sku-product-1",
-               quantity = 1,
-               price = 12.0f
-           )
-    val myItems = listOf(myItem)
-    val basket = OmetriaBasket(totalPrice = 12.0f, currency = "USD", items = myItems)
-    Ometria.instance().trackBasketUpdatedEvent(basket = basket)
+val myItem = OmetriaBasketItem(
+        productId = "product-1",
+        sku = "sku-product-1",
+        quantity = 1,
+        price = 12.0f)
+val myItems = listOf(myItem)
+val basket = OmetriaBasket(totalPrice = 12.0f, currency = "USD", items = myItems)
+
+Ometria.instance().trackBasketUpdatedEvent(basket = basket)
 ```
 
 
 #### Profile Identified
 
-An app user has just identified itself as belonging to an Ometria profile. This basically means: a user has logged in.
+An app user has just identified themselves. This basically means: a user has logged in.
 
-    trackProfileIdentifiedByCustomerIdEvent(customerId: String)
+```kotlin
+trackProfileIdentifiedByCustomerIdEvent(customerId: String)
+```
 
 Their customer ID being their user ID in your database.
 
 Sometimes a user only supplies their e-mail address, without fully logging in or having an account. In that case, Ometria can do profile matching based on e-mail:
 
-    trackProfileIdentifiedByEmailEvent(email: String)
+```kotlin
+trackProfileIdentifiedByEmailEvent(email: String)
+```
 
-But having a customerId makes profile matching more robust. It is not mutually exclusive with sending a customer ID: send either event as soon as you have the information, for optimal integration.
+But having a customerId makes profile matching more robust. It is not mutually exclusive with sending an e-mail event: send either event as soon as you have the information, for optimal integration.
 
 These two events are absolutely pivotal to the functioning of the SDK, so take care to send them as early as possible.
 
@@ -101,7 +106,9 @@ Undo a profileIdentified event.
 
 Use this if a user logs out, or otherwise signals that this device is no longer attached to the same person.
 
-    trackProfileDeidentifiedEvent()
+```kotlin
+trackProfileDeidentifiedEvent()
+```
 
 #### Product Viewed
 
@@ -109,7 +116,9 @@ A visitor clicks / taps / views / highlights or otherwise shows interest in a pr
 
 Think for example searching for a term, and selecting one of the product previews from a set of results. Or browsing a category of clothes, and clicking on a specific shirt to see a larger picture. This event is about capturing interest from the visitor for this product.
 
-    trackProductViewedEvent(productId: String)
+```kotlin
+trackProductViewedEvent(productId: String)
+```
 
 The product details must be sent to Ometria separately, using for example the server-to-server data API, or an e-commerce platform integration (like Shopify).
 
@@ -119,7 +128,9 @@ A visitor clicks / taps / views / highlights or otherwise shows interest in a pr
 
 For example, a store sells clothing, and they tap on "Women's Footwear".
 
-    trackProductCategoryViewedEvent(category: String)
+```kotlin
+trackProductCategoryViewedEvent(category: String)
+```
 
 The value is opaque, and is only used to create segments and automation campaigns in the Ometria app. Stick to non-localised, predictable, human readable slugs. E.g. "womens-footwear".
 
@@ -127,40 +138,41 @@ The value is opaque, and is only used to create segments and automation campaign
 
 The user has added this product to their wishlist:
 
-    trackWishlistAddedToEvent(productId: String)
+```kotlin
+trackWishlistAddedToEvent(productId: String)
+```
 
 ... or removed it:
 
-    trackWishlistRemovedFromEvent(productId: String)
+```kotlin
+trackWishlistRemovedFromEvent(productId: String)
+```
 
 #### Basket Viewed
 
 The user has viewed a dedicated page, screen or modal with the contents of the shopping basket.
 
-    trackBasketViewedEvent()
+```kotlin
+trackBasketViewedEvent()
+```
 
 #### Basket Updated
 
 The user has changed their shopping basket.
 
-    trackBasketUpdatedEvent(basket: OmetriaBasket)
+```kotlin
+trackBasketUpdatedEvent(basket: OmetriaBasket)
+```
 
 This event takes the full current basket as a parameter; not just the updated parts. This is laborious, but it helps recover from lost or out of sync basket events: the latest update is always authoritative.
-
 
 #### Order Completed
 
 The order has been completed and paid for.
 
-    trackOrderCompletedEvent(orderId: String, basket: OmetriaBasket)
-
-#### Custom events
-
-Your app may have specific flows or pages that are of interest to the marketing department. They may want to send an e-mail or notification to any user who e.g. signed up for a specific promotion, or interacted with a button or specific element of the app. If you send a custom event corresponding to that action, they will be able to trigger what's called an "automation campaign" on it.
-
-Check with the marketing team about the specifics, and what they might need. Especially if they're already using Ometria for e-mail, they will know about automation campaigns and custom events.
-
-    trackCustomEvent(customEventType: String, additionalInfo: Map<String, Any>)
+```kotlin
+trackOrderCompletedEvent(orderId: String, basket: OmetriaBasket)
+```
 
 #### View Home Page
 
@@ -186,12 +198,25 @@ Tracking a user's independent screen views helps us track engagement of a user w
 
 The common ecommerce screens all have their own top-level event: basket viewed, list of products viewed, etc. However, your app may have a specific type of page that is useful for marketers to track engagement of. Imagine a type of promotion, where viewing the screen indicates interest in the promotion, which marketing might later want to follow up on. To track these custom screens, use the _Screen Viewed_ event:
 
-    trackScreenViewedEvent(screenName: String, additionalInfo: Map<String, Any> = mapOf())
+```kotlin
+trackScreenViewedEvent(screenName: String, additionalInfo: Map<String, Any> = mapOf())
+```
 
 For example:
 
-    trackScreenViewedEvent('promotion', mapOf('promotion-id' to 'summer-2020'))
+```kotlin
+trackScreenViewedEvent("promotion", mapOf("promotion-id" to "summer-2020"))
+```
 
+#### Custom events
+
+Your app may have specific flows or pages that are of interest to the marketing department. They may want to send an e-mail or notification to any user who e.g. signed up for a specific promotion, or interacted with a button or specific element of the app. If you send a custom event corresponding to that action, they will be able to trigger what's called an "automation campaign" on it.
+
+Check with the marketing team about the specifics, and what they might need. Especially if they're already using Ometria for e-mail, they will know about automation campaigns and custom events.
+
+```kotlin
+trackCustomEvent(customEventType: String, additionalInfo: Map<String, Any>)
+```
 
 ### Automatically Tracked Events
 
@@ -209,17 +234,21 @@ For the record, here are the events that are automatically tracked by the SDK. L
 ### Flush Tracked Events
 
 In order to reduce power and bandwidth consumption, the Ometria library doesn’t send the events one by one (unless you request it to do so). Instead it composes batches of events that are sent perioadically to the backend, during application runtime. You can request the library to send all remaining events to the backend whenever you want, by calling:
+
 ```kotlin
-    Ometria.instance().flush()
+Ometria.instance().flush()
 ```
+
 The library will automatically call this method every time the application brought to foreground or sent to background.
 
 ### Clear Tracked Events
 
 You can completely clear all the events that have been tracked and not yet flushed. In order to do so you simply have to call the following method:
+
 ```kotlin
-    Ometria.instance().clear()
+Ometria.instance().clear()
 ```
+
 6\. Push Notifications Guide
 ----------------------------
 
@@ -241,46 +270,51 @@ Ometria SDK will handle intercepting and displaying push notifications out of th
 
 You can use this implementation when your app should receive push notifications in addition to the Ometria ones.
 
-This guide assumes that you've already setup your Firebase project in your Android application.  
+This guide assumes that you've already setup your Firebase project in your Android application.
 If you didn't, please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio.
 
 In order to enable push notifications support, Ometria requires `firebase-messaging`. We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
-```xml
-    implementation 'com.google.firebase:firebase-messaging:20.2.4' 
+
+```gradle
+implementation 'com.google.firebase:firebase-messaging:20.2.4'
 ```
+
 Next step is creating your own `Service` class that extents the `OmetriaFirebaseMessagingService`. You will have to override the next base class methods and call `super`:
+
 ```kotlin
-    override fun onMessageReceived(remoteMessage: RemoteMessage) {
-        super.onMessageReceived(remoteMessage)
-    }
-    
-    override fun onNewToken(token: String) {
-        super.onNewToken(token)
-    }
+override fun onMessageReceived(remoteMessage: RemoteMessage) {
+    super.onMessageReceived(remoteMessage)
+}
+
+override fun onNewToken(token: String) {
+    super.onNewToken(token)
+}
 ```
 Now reference your `Service` inside the `AndroidManifest` file:
+
 ```xml
-    <service
-        android:name=".YourFirebaseMessagingService"
-        android:exported="false">
-        <intent-filter>
-            <action android:name="com.google.firebase.MESSAGING\_EVENT" />
-        </intent-filter>
-    </service>
+<service
+    android:name=".YourFirebaseMessagingService"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING\_EVENT" />
+    </intent-filter>
+</service>
 ```
 Ometria SDK will handle intercepting and displaying Ometria specific push notifications and you can manage the rest of them.
 
 **In case your own** `Service` **needs to extend another** `FirebaseMessagingService` **subclass and you cannot extend** `OmetriaFirebaseMessagingService`, you will have to provide Ometria SDK with the `remoteMessage` and `token` so it can handle Ometria specific push notifications. Do this by calling `onMessageReceived(remoteMessage)` and `onNewToken(token)` from your overridden base class methods:
+
 ```kotlin
-    override fun onMessageReceived(remoteMessage: RemoteMessage) {
-        super.onMessageReceived(remoteMessage)
-    
-        Ometria.instance().onMessageReceived(remoteMessage)
-    }
-    
-    override fun onNewToken(token: String) {
-        super.onNewToken(token)
-    
-        Ometria.instance().onNewToken(token)
-    }
+override fun onMessageReceived(remoteMessage: RemoteMessage) {
+    super.onMessageReceived(remoteMessage)
+
+    Ometria.instance().onMessageReceived(remoteMessage)
+}
+
+override fun onNewToken(token: String) {
+    super.onNewToken(token)
+
+    Ometria.instance().onNewToken(token)
+}
 ```
