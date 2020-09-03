@@ -122,15 +122,6 @@ trackProductViewedEvent(productId: String)
 
 The product details must be sent to Ometria separately, using for example the server-to-server data API, or an e-commerce platform integration (like Shopify).
 
-#### Product Category Viewed
-
-A visitor clicks / taps / views / highlights or otherwise shows interest in a product category.
-
-For example, a store sells clothing, and they tap on "Women's Footwear".
-
-```kotlin
-trackProductCategoryViewedEvent(category: String)
-```
 
 The value is opaque, and is only used to create segments and automation campaigns in the Ometria app. Stick to non-localised, predictable, human readable slugs. E.g. "womens-footwear".
 
@@ -177,6 +168,9 @@ trackOrderCompletedEvent(orderId: String, basket: OmetriaBasket)
 #### View Home Page
 
 The user views the "home page" or landing screen of your app.
+```kotlin
+trackHomeScreenViewedEvent()
+```
 
 #### View List of Products
 
@@ -191,6 +185,9 @@ Concretely, this event should at least be triggered on:
 * search results
 * category lists
 * any similar such screen
+```kotlin
+trackProductListingViewedEvent()
+```
 
 #### Screen viewed
 
