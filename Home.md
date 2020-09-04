@@ -45,11 +45,11 @@ This should download the aar dependency at which point you'll have access to the
 
 Once you've set up your build system or IDE to use the Ometria library, you can initialise it in your code. We recommend initialising the SDK in your `Application` subclass. You will have to provide the application context, your Ometria API token and the notifications icon.
 ```kotlin
-Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
+Ometria.initialize(this, "YOUR_API_TOKEN", R.mipmap.ic_launcher)
 ```
 By default, Ometria logs any errors encountered during runtime. You can enable advanced logging if you want more information on what is happening in the background. In order to enable logging, you will be required to add the following line after initialising the library:
 ```kotlin
-Ometria.initialize(this, "YOUR_API_KEY", R.mipmap.ic_launcher)
+Ometria.initialize(this, "YOUR_API_TOKEN", R.mipmap.ic_launcher)
             .loggingEnabled(true)
 ```
 5\. Event Tracking Guide
