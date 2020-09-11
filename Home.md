@@ -249,8 +249,7 @@ Ometria.instance().clear()
 6\. Push Notifications Guide
 ----------------------------
 
-Ometria relies on Firebase Cloud Messaging in order to send push notifications to the mobile devices. Please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio.
-In order to enable push notifications support, Ometria requires `firebase-messaging`. We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
+Ometria relies on Firebase Cloud Messaging in order to send push notifications to the mobile devices. Please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio. Ometria requires `firebase-messaging`, We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
 
 ```gradle
 implementation 'com.google.firebase:firebase-messaging:20.2.4'
