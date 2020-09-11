@@ -249,6 +249,13 @@ Ometria.instance().clear()
 6\. Push Notifications Guide
 ----------------------------
 
+Ometria relies on Firebase Cloud Messaging in order to send push notifications to the mobile devices. Please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio.
+In order to enable push notifications support, Ometria requires `firebase-messaging`. We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
+
+```gradle
+implementation 'com.google.firebase:firebase-messaging:20.2.4'
+```
+
 ### Option 1 - Reference OmetriaFirebaseMessagingService in AndroidManifest file
 
 You can use this implementation in a scenario where the only push notifications received by your app are the Ometria ones. Then, all you have to do is to reference the `OmetriaFirebaseMessagingService` inside your `AndroidManifest` file:
@@ -269,16 +276,7 @@ Ometria SDK will handle intercepting and displaying push notifications out of th
 
 You can use this implementation when your app should receive push notifications in addition to the Ometria ones.
 
-This guide assumes that you've already setup your Firebase project in your Android application.
-If you didn't, please follow [Firebase's Get Started tutorial](https://firebase.google.com/docs/android/setup) or use the Firebase Cloud Messaging wizard in Android studio.
-
-In order to enable push notifications support, Ometria requires `firebase-messaging`. We highly recommend to use the latest version when possible. Add the following to your `build.gradle`, if not already present:
-
-```gradle
-implementation 'com.google.firebase:firebase-messaging:20.2.4'
-```
-
-Next step is creating your own `Service` class that extents the `OmetriaFirebaseMessagingService`. You will have to override the next base class methods and call `super`:
+Create your own `Service` class that extents the `OmetriaFirebaseMessagingService`. You will have to override the next base class methods and call `super`:
 
 ```kotlin
 override fun onMessageReceived(remoteMessage: RemoteMessage) {
