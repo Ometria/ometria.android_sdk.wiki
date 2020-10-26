@@ -18,7 +18,7 @@ The sending and displaying of push notifications is handled by Ometria behind th
 2\. Prerequisite Steps
 ----------------------
 
-Obtaining API token information
+In order to obtain an API token please follow the instructions [here](https://support.ometria.com/hc/en-gb/articles/360013658478-Setting-up-your-mobile-app-with-Firebase-credentials)
 
 3\. Install the Library
 -----------------------
@@ -29,7 +29,7 @@ We publish builds of our library to the Maven central repository as an .aar file
 
 ```gradle
 dependencies {
-    implementation 'com.android.ometria:ometria-android:1.+'
+    implementation 'com.ometria:android-sdk:1.+'
 }
 ```
 ### Step 2 - Perform Gradle Sync:
