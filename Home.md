@@ -167,6 +167,8 @@ trackOrderCompletedEvent(orderId: String, basket: OmetriaBasket)
 
 #### Deep Link Opened
 
+[Custom foo description](#Handling interaction with notifications that contain URLs)
+
 ```kotlin
 trackDeepLinkOpenedEvent(link: String, page: String)
 ```
