@@ -1,3 +1,14 @@
+[v1.2.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
+
+_February 4th - 2022_
+
+* Added support to allow React Native to send the version of the SDK when flushing events
+
+* Updated sample application
+
+* Updated README.md
+
+
 [v1.2.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.1)
 
 _October 12th - 2021_
