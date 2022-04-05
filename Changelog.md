@@ -8,6 +8,10 @@ _February 4th - 2022_
 
 * Updated README.md
 
+* Updated compileSdkVersion to 31
+
+_Warning: This release requires `compileSdkVersion 31`_
+
 
 [v1.2.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.1)
 
