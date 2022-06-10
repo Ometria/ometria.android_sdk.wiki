@@ -1,3 +1,14 @@
+[v1.2.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
+
+_June 10th - 2022_
+
+* Updated Deep Link Action URL validation handling
+
+* Add flag immutable on Pending Intents
+
+* Updated README.md
+
+
 [v1.2.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
 
 _February 4th - 2022_
