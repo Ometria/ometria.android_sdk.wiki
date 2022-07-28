@@ -13,7 +13,7 @@ _June 10th - 2022_
 
 * Updated Deep Link Action URL validation handling
 
-* Add flag immutable on Pending Intents
+* Added flag immutable on Pending Intents
 
 * Updated README.md
 
