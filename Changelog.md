@@ -1,3 +1,12 @@
+[v1.3.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
+
+_July 28th - 2022_
+
+* Added support for setting Notifications Channel Name
+
+* Updated README.md
+
+
 [v1.2.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
 
 _June 10th - 2022_
