@@ -6,7 +6,7 @@ _TBD - 2022_
 
 * Added variantId to OmetriaBasketItem object
 
-* Added library in-line method documentation
+* Update library in-line method documentation
 
 * Deprecated wishlist events methods
 
