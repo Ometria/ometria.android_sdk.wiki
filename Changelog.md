@@ -1,4 +1,19 @@
-[v1.3.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.2.2)
+[v1.4.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.0)
+
+_TBD - 2022_
+
+* Added id property to OmetriaBasket object
+
+* Added variantId to OmetriaBasketItem object
+
+* Added library in-line method documentation
+
+* Deprecated wishlist events methods
+
+* Updated README.md
+
+
+[v1.3.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.3.0)
 
 _July 28th - 2022_
 
