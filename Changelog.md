@@ -1,6 +1,6 @@
 [v1.4.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.0)
 
-_TBD - 2022_
+_November 16th - 2022_
 
 * Added id property to OmetriaBasket object
 
