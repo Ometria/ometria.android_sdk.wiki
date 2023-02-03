@@ -1,3 +1,16 @@
+[v1.4.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.1)
+
+_February 3rd - 2023_
+
+* Fixed Notification trampoline
+
+* Added support for Android 13 Push Notification Permission
+
+* Update Gradle files from Groovy to Kotlin
+
+* Updated README.md
+
+
 [v1.4.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.0)
 
 _November 16th - 2022_
