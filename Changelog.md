@@ -1,3 +1,14 @@
+[v1.4.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.2)
+
+_March 1st - 2023_
+
+* Fixed error handling on getting redirect url process
+
+* Allow http URLs to be processed
+
+* Updated README.md
+
+
 [v1.4.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.1)
 
 _February 3rd - 2023_
