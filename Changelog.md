@@ -1,3 +1,12 @@
+[v1.5.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.5.0)
+
+_May 17th - 2023_
+
+* Added support for SDK reinitialization
+
+* Updated README.md
+
+
 [v1.4.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.4.2)
 
 _March 1st - 2023_
