@@ -3,6 +3,9 @@
 _September 4th - 2023_
 
 * Security updates
+    * Migrated to Encrypted Shared Preferences
+    * Removed Sample App's google-services.json from public repo
+    * Added Update Security Provider implementation on Sample App
 
 * Updated README.md
 
@@ -11,7 +14,7 @@ _September 4th - 2023_
 
 _July 31st - 2023_
 
-* Fix SDK reinitialization
+* Fixed SDK reinitialization
 
 * Updated README.md
 
