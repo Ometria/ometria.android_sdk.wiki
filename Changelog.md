@@ -1,3 +1,12 @@
+[v1.6.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.0)
+
+_September 4th - 2023_
+
+* Security updates
+
+* Updated README.md
+
+
 [v1.5.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.5.1)
 
 _July 31st - 2023_
