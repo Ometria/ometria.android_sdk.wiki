@@ -1,4 +1,4 @@
-[v1.6.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.2)
+[v1.6.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.2)
 
 _November 22nd - 2024_
 
