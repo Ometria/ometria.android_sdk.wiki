@@ -1,3 +1,12 @@
+[v1.6.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.2)
+
+_November 22nd - 2024_
+
+* Log Notification Received event for ReactNative
+
+* Updated README.md
+
+
 [v1.6.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.1)
 
 _November 8th - 2023_
