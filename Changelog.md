@@ -1,6 +1,15 @@
 [v1.6.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.2)
 
-_November 22nd - 2024_
+_June 5th - 2024_
+
+* Update firebase library to version 24.0.0
+
+* Set allowBackup to false on Sample App
+
+* Updated README.md
+
+
+_February 22nd - 2024_
 
 * Log Notification Received event for ReactNative
 
