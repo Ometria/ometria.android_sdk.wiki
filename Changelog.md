@@ -1,3 +1,14 @@
+[v1.7.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.7.1)
+
+_June 19th - 2024_
+
+* Synchronize write operations to the Shared Preferences
+
+* Catch and log errors when writing to Shared Preferences
+
+* Updated README.md
+
+
 [v1.7.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.7.0)
 
 _June 5th - 2024_
@@ -7,6 +18,7 @@ _June 5th - 2024_
 * Set allowBackup to false on Sample App
 
 * Updated README.md
+
 
 [v1.6.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.6.2)
 
