@@ -1,3 +1,12 @@
+[v1.8.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.8.0)
+
+_December 3th - 2024_
+
+* Add store identifier tracking capabilities
+
+* Updated README.md
+
+
 [v1.7.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.7.1)
 
 _June 19th - 2024_
