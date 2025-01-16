@@ -1,5 +1,16 @@
 [v1.8.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.8.0)
 
+_January 16th - 2025_
+
+* Send a push token refresh event when app sent to background, with a frequency of once a week
+
+* Updated libraries and build tools
+
+* Updated README.md
+
+
+[v1.8.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.8.0)
+
 _December 3th - 2024_
 
 * Add store identifier tracking capabilities
