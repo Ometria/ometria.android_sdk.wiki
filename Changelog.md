@@ -1,4 +1,4 @@
-[v1.8.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.8.0)
+[v1.9.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.9.0)
 
 _January 16th - 2025_
 
