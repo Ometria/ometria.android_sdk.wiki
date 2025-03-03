@@ -1,3 +1,11 @@
+[v1.9.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.9.1)
+
+_March 3rd - 2025_
+
+* Updated `processAppLink` method to take in optional parameters `domain` & `regex`
+
+* Updated README.md
+
 [v1.9.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.9.0)
 
 _January 16th - 2025_
