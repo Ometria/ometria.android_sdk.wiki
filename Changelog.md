@@ -1,6 +1,6 @@
 [v1.10.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.0)
 
-_March 3rd - 2025_
+_March 24th - 2025_
 
 * Updated dependencies
 
