@@ -1,3 +1,15 @@
+[v1.10.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.0)
+
+_March 3rd - 2025_
+
+* Updated dependencies
+
+* Migrated from `EncryptedSharedPreferences` to `DataStore Preferences`
+
+* Added a new method that allows tracking a user by both `customerId` as well as `email` at the same time, `storeId` is still present as an optional parameter
+
+* Updated README.md
+
 [v1.9.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.9.1)
 
 _March 3rd - 2025_
