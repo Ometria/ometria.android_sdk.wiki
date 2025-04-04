@@ -1,4 +1,4 @@
-[v1.10.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.1)
+[v1.10.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.1)
 _April 4th - 2025_
 
 * Fixed a race condition in the local caching that could cause a crash at initialisation time
