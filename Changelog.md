@@ -1,9 +1,11 @@
 [v1.10.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.2)
+
 _April 16th - 2025_
 
 * Caught an exception that could appear upon receiving a notification when there is no API key
 
 [v1.10.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.1)
+
 _April 4th - 2025_
 
 * Fixed a race condition in the local caching that could cause a crash at initialisation time
