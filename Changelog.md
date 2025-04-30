@@ -1,3 +1,9 @@
+[v1.10.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.3)
+
+_April 30th - 2025_
+
+* Fixes a crash that would happen if the MasterKey would get corrupted
+
 [v1.10.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.2)
 
 _April 16th - 2025_
