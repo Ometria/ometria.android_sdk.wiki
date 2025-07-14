@@ -1,3 +1,13 @@
+[v1.10.4](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.4)
+
+_July 14th - 2025_
+
+* Updated the SDK and sample app for Android 16
+
+* Updated deprecated code usage
+
+* Removed unneeded resources
+
 [v1.10.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.3)
 
 _April 30th - 2025_
