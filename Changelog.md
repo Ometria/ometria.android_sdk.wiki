@@ -1,3 +1,9 @@
+[v1.10.5](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.5)
+
+_October 21st - 2025_
+
+* Added an implementation of the CorruptionHandler for DataStore local cache
+
 [v1.10.4](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.4)
 
 _July 14th - 2025_
