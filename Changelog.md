@@ -1,3 +1,9 @@
+[v1.11.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.0)
+
+_December 15th - 2025_
+
+* Improved image support in notifications
+
 [v1.10.5](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.10.5)
 
 _October 21st - 2025_
