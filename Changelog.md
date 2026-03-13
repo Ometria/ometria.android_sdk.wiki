@@ -1,3 +1,9 @@
+[v1.11.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.1)
+
+_March 13th - 2026_
+
+* Changed default implementation of onNotificationInteraction to launch an ACTION_VIEW intent for the URL instead of opening it in a Browser
+
 [v1.11.0](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.0)
 
 _December 15th - 2025_
