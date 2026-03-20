@@ -1,3 +1,9 @@
+[v1.11.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.2)
+
+_March 20th - 2026_
+
+* Offload cache initialization from main thread
+
 [v1.11.1](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.1)
 
 _March 13th - 2026_
