@@ -1,3 +1,10 @@
+[v1.11.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.3)
+
+_June 25th - 2026_
+
+* Added function to opt in/out from tracking
+* Fixed URL redirect logic to return the first valid URL after redirection
+
 [v1.11.2](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.2)
 
 _March 20th - 2026_
