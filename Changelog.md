@@ -1,3 +1,9 @@
+[v1.11.4](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.4)
+
+_July 3rd - 2026_
+
+* Added function to get the opt in/out tracking state
+
 [v1.11.3](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.3)
 
 _June 25th - 2026_
