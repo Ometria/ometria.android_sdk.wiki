@@ -1,3 +1,10 @@
+[v1.11.5](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.5)
+
+_July 31st - 2026_
+
+* Added optional task preservation for notification interactions (configurable via Legacy Mode), allowing existing application tasks to be resumed instead of always being recreated.
+* Improved deep link handling and reduced visual transition artifacts during notification launches.
+
 [v1.11.4](https://github.com/Ometria/ometria.android_sdk/releases/tag/1.11.4)
 
 _July 3rd - 2026_
